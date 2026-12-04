@@ -38,6 +38,8 @@
   \newcommand{\supervisorlabel}{Supervisor}
   \newcommand{\albumlabel}{Student ID}
   \newcommand{\universitylogo}{\universitylogoen}
+  \newcommand{\universitylogowidth}{25mm}
+  \newcommand{\universitylogoheight}{10mm}
   \newcommand{\agendatitle}{Presentation outline}
   \newcommand{\problemsectiontitle}{Problem and objectives}
   \newcommand{\methodssectiontitle}{Methodology and implementation}
@@ -57,6 +59,8 @@
   \newcommand{\supervisorlabel}{Promotor}
   \newcommand{\albumlabel}{Nr albumu}
   \newcommand{\universitylogo}{\universitylogopl}
+  \newcommand{\universitylogowidth}{32mm}
+  \newcommand{\universitylogoheight}{12mm}
   \newcommand{\agendatitle}{Plan prezentacji}
   \newcommand{\problemsectiontitle}{Problem i cel pracy}
   \newcommand{\methodssectiontitle}{Metodyka i realizacja}
@@ -93,7 +97,7 @@
 \newcommand{\weailheader}{%
   \begin{tikzpicture}[remember picture,overlay]
     \node[anchor=north west,inner sep=0pt] at ([xshift=7mm,yshift=-4mm]current page.north west)
-      {\includegraphics[width=25mm,height=10mm,keepaspectratio]{\universitylogo}};
+      {\includegraphics[width=\universitylogowidth,height=\universitylogoheight,keepaspectratio]{\universitylogo}};
     \node[anchor=north,inner sep=0pt] at ([yshift=-3mm]current page.north)
       {\includegraphics[width=25mm,height=11mm,keepaspectratio]{\facultylogo}};
     \ifdefstring{\showkreativeulogo}{true}{%
