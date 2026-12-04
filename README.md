@@ -129,8 +129,8 @@ wyświetla polecenia, które należy dodać do `main.tex`.
 
 Repozytorium zawiera gotowe paczki startowe w katalogu `dist/`:
 
-- `szablon-prezentacji-weail-local.zip` -- do pracy na własnym komputerze;
-- `szablon-prezentacji-weail-online.zip` -- do przesłania do edytora online.
+- [Paczka basic](dist/szablon-prezentacji-weail-basic.zip) — do kompilacji przez LuaLaTeX lokalnie lub online.
+- [Paczka latexmk](dist/szablon-prezentacji-weail-latexmk.zip) — do automatycznej kompilacji z projektowym `latexmkrc`.
 
 Minimalną paczkę dla nowej prezentacji można utworzyć interaktywnie:
 
@@ -141,26 +141,30 @@ python tools/create_release.py
 Albo wskazać wariant bez pytania:
 
 ```text
-python tools/create_release.py --target local
-python tools/create_release.py --target online
+python tools/create_release.py --target basic
+python tools/create_release.py --target latexmk
 ```
 
-- `local` zawiera `latexmkrc` i jest przeznaczony do kompilacji na komputerze;
+Domyślny wybór w menu to `basic`. Dotychczasowe argumenty `--target online`
+i `--target local` działają jako aliasy odpowiednio `basic` i `latexmk`.
+
+- `latexmk` zawiera `latexmkrc` i jest przeznaczony do kompilacji na komputerze;
   na Windows wymaga MiKTeX-u oraz interpretera Perl. Jego `main.tex` nie zawiera
   dyrektywy wymuszającej bezpośrednie uruchomienie LuaLaTeX, ponieważ kompilacją
   i katalogiem `build/` zarządza `latexmkrc`;
-- `online` nie zawiera `latexmkrc` i jest przeznaczony do Prism, Overleaf lub
-  podobnego edytora. Jego `main.tex` zawiera dyrektywę wyboru LuaLaTeX; lokalna
+- `basic` zawiera dyrektywę wyboru LuaLaTeX w `main.tex`. Można go użyć lokalnie
+  lub w Prism, Overleaf albo podobnym edytorze. Przy bezpośrednim uruchomieniu LuaLaTeX
   instalacja Perla nie jest potrzebna. Po wcześniejszej próbie z pdfLaTeX należy
   wyczyścić pliki pomocnicze lub użyć funkcji `Recompile from scratch`.
 
-Archiwa trafiają do `dist/szablon-prezentacji-weail-local.zip` albo
-`dist/szablon-prezentacji-weail-online.zip`. Zawierają jeden krótki przykład
+Archiwa trafiają do katalogu `dist/`. Zawierają jeden krótki przykład
 sekcji, bez plików z katalogów `build`, `tmp` i bez rozbudowanej treści
 demonstracyjnej. Ponowne uruchomienie generatora aktualizuje odpowiednie
 archiwum w katalogu `dist/`.
 
 ### TeXstudio
+
+Poniższe ustawienia dotyczą pełnego szablonu i paczki `latexmk`.
 
 Poniższa konfiguracja powoduje, że TeXstudio uruchamia program `latexmk` w
 katalogu projektu. Program automatycznie odczytuje znajdujący się tam plik
