@@ -44,8 +44,8 @@ IGNORED_NAMES = (
     "*.vrb",
 )
 DEFAULT_ARCHIVES = {
-    "basic": Path("dist/szablon-prezentacji-weail-basic.zip"),
-    "latexmk": Path("dist/szablon-prezentacji-weail-latexmk.zip"),
+    "basic": Path("dist/szablon-prezentacji-weaii-basic.zip"),
+    "latexmk": Path("dist/szablon-prezentacji-weaii-latexmk.zip"),
 }
 TARGET_ALIASES = {"online": "basic", "local": "latexmk"}
 
@@ -80,7 +80,7 @@ def choose_target(requested: str | None) -> str:
             "Brak interaktywnego terminala. Podaj --target basic albo --target latexmk."
         )
     print("Wybierz wariant paczki startowej:")
-    print("  1. basic   - LuaLaTeX, bez latexmkrc")
+    print("  1. basic   - dla początkujących, LuaLaTeX lokalnie lub online")
     print("  2. latexmk - automatyczna kompilacja z latexmkrc")
     while True:
         answer = input("Wariant [1/2, domyślnie 1]: ").strip().lower()
@@ -200,14 +200,20 @@ prezentacja znajdzie się w `build/main.pdf`.
 """
     return """# Wariant basic
 
-Ta paczka jest przeznaczona do kompilacji przez LuaLaTeX lokalnie lub w edytorze
-online, np. Prism albo Overleaf. Nie zawiera pliku `latexmkrc`. W edytorze ustaw:
+To zalecana paczka dla początkujących. Możesz ją kompilować przez LuaLaTeX
+na własnym komputerze lub online, np. w Overleaf.
+
+Lokalnie rozpakuj ZIP, otwórz terminal w katalogu z `main.tex` i wykonaj
+dwukrotnie `lualatex main.tex`. Jeśli korzystasz z bibliografii lub cytowań,
+po pierwszym przebiegu wykonaj `biber main`, a potem dwa przebiegi LuaLaTeX.
+Wynik znajdziesz obok `main.tex` jako `main.pdf`.
+
+Po zaimportowaniu ZIP-a do edytora online ustaw:
 
 - dokument główny: `main.tex`;
 - kompilator: LuaLaTeX.
 
-Katalogiem plików pomocniczych zarządza platforma internetowa. Lokalna
-instalacja Perla nie jest potrzebna. Jeśli wcześniej wykonano kompilację przez
+Bezpośrednia kompilacja LuaLaTeX nie wymaga Perla. Jeśli wcześniej wykonano kompilację przez
 pdfLaTeX, po zmianie silnika użyj funkcji pełnej kompilacji od początku
 (`Recompile from scratch`) albo wyczyść pliki pomocnicze projektu.
 """
@@ -278,7 +284,7 @@ def main() -> int:
 
     try:
         with tempfile.TemporaryDirectory(prefix="presentation-release-") as temporary:
-            staging = Path(temporary) / "szablon-prezentacji-weail"
+            staging = Path(temporary) / "szablon-prezentacji-weaii"
             staging.mkdir()
             write_starter_tree(project_root, staging, target)
             create_zip(staging, output)

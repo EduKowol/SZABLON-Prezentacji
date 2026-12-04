@@ -1,8 +1,8 @@
-# Szablon prezentacji pracy dyplomowej WEAiL
+# Szablon prezentacji pracy dyplomowej WEAiI
 
 Szablon Beamera odwzorowuje identyfikację wizualną z prezentacji PowerPoint
-WEAiL: format 16:9, trzy logotypy w górnym pasie, niebieską linię oraz stopkę
-Politechniki Opolskiej i WEAiL. Struktura projektu i sposób konfiguracji są
+WEAiI: format 16:9, trzy logotypy w górnym pasie, niebieską linię oraz stopkę
+Politechniki Opolskiej i WEAiI. Struktura projektu i sposób konfiguracji są
 zgodne z repozytorium
 [EduKowol/SZABLON-Pracy-Dyplomowej](https://github.com/EduKowol/SZABLON-Pracy-Dyplomowej),
 dzięki czemu oba szablony można wykorzystywać w podobny sposób.
@@ -11,6 +11,9 @@ dzięki czemu oba szablony można wykorzystywać w podobny sposób.
 
 - [Szybki start](#szybki-start)
 - [Kompilacja lokalna w Windows](#kompilacja-lokalna-w-windows)
+  - [Bezpośrednio przez LuaLaTeX](#bezpośrednio-przez-lualatex)
+  - [Automatycznie przez latexmk](#automatycznie-przez-latexmk)
+- [Kompilacja online](#kompilacja-online)
 - [Najważniejsze elementy](#najważniejsze-elementy)
 - [Język i typ pracy](#język-i-typ-pracy)
 - [Ostatni slajd](#ostatni-slajd)
@@ -22,22 +25,48 @@ dzięki czemu oba szablony można wykorzystywać w podobny sposób.
 
 ## Szybki start
 
-Do zalecanej kompilacji lokalnej na Windows potrzebne są **MiKTeX oraz Perl**,
-ponieważ używany przez szablon program `latexmk` jest skryptem napisanym w
-Perlu. Można zainstalować np. [Strawberry Perl](https://strawberryperl.com/),
-a następnie ponownie uruchomić terminal i edytor LaTeX. Edytory internetowe,
-takie jak Overleaf lub Prism, nie wymagają instalowania Perla na komputerze
-użytkownika.
+Jeśli zaczynasz pracę z szablonem, wybierz [paczkę basic](dist/szablon-prezentacji-weaii-basic.zip).
+Nadaje się do kompilacji lokalnej i online.
 
-1. Uzupełnij dane w `config/metadata.tex`.
-2. Zastąp treści demonstracyjne w katalogu `sections/`.
-3. Dodaj własne rysunki w podkatalogach sekcji i wstawiaj je przez `\includegraphics`.
-4. Uruchom `latexmk main.tex`.
-
-Gotowy plik znajdzie się w `build/main.pdf`. Projekt wymaga LuaLaTeX; wybór
-silnika i katalog wynikowy są zapisane w `latexmkrc`.
+1. Rozpakuj paczkę na komputerze lub zaimportuj ZIP do Overleaf.
+2. Uzupełnij dane w `config/metadata.tex`.
+3. Zastąp treści demonstracyjne w katalogu `sections/`.
+4. Skompiluj `main.tex` przez LuaLaTeX.
 
 ## Kompilacja lokalna w Windows
+
+### Bezpośrednio przez LuaLaTeX
+
+Zainstaluj MiKTeX. Do bezpośredniej kompilacji LuaLaTeX i uruchamiania Bibera
+nie potrzebujesz Perla. Otwórz terminal w katalogu zawierającym `main.tex`
+i uruchom:
+
+```text
+lualatex main.tex
+lualatex main.tex
+```
+
+Drugi przebieg aktualizuje agendę i odwołania. Jeśli prezentacja korzysta z
+bibliografii lub cytowań, wykonaj pełną sekwencję:
+
+```text
+lualatex main.tex
+biber main
+lualatex main.tex
+lualatex main.tex
+```
+
+Gotowy plik `main.pdf` znajdziesz obok `main.tex`. W TeXstudio wybierz
+LuaLaTeX jako kompilator. Dyrektywa w `main.tex` paczki `latexmk` oraz
+pełnego repozytorium wskazuje automatyczne budowanie, dlatego dla tych
+wariantów polecenia bezpośredniej kompilacji uruchamiaj w terminalu.
+
+### Automatycznie przez latexmk
+
+Pełne repozytorium i paczka `latexmk` zawierają `latexmkrc`, który wybiera
+LuaLaTeX i katalog wynikowy. Na Windows `latexmk` wymaga interpretera Perl.
+Możesz zainstalować [Strawberry Perl](https://strawberryperl.com/), a potem
+ponownie otworzyć terminal i edytor LaTeX.
 
 Przed pierwszą kompilacją sprawdź wymagane programy:
 
@@ -51,7 +80,7 @@ biber --version
 Jeżeli `latexmk` zgłasza brak interpretera Perl albo polecenie `perl` nie jest
 rozpoznawane, zainstaluj Perl (np. Strawberry Perl), zamknij i ponownie otwórz
 terminal oraz edytor LaTeX, a potem powtórz sprawdzenie. Sam LuaLaTeX nie wymaga
-Perla, ale zalecany w tym projekcie `latexmk` potrzebuje go do automatycznego
+Perla, a `latexmk` potrzebuje go do automatycznego
 wykonywania wszystkich przebiegów LuaLaTeX i Bibera.
 
 ```text
@@ -61,6 +90,13 @@ latexmk -C main.tex    # usunięcie artefaktów kompilacji
 ```
 
 Gotowa prezentacja po kompilacji znajduje się w `build/main.pdf`.
+
+## Kompilacja online
+
+Zaimportuj paczkę `basic` jako nowy projekt w Overleaf. Ustaw `main.tex` jako
+dokument główny i wybierz **LuaLaTeX** w ustawieniach kompilatora. Platforma
+obsługuje przebiegi kompilacji i bibliografię bez instalowania Perla na Twoim
+komputerze.
 
 ## Najważniejsze elementy
 
@@ -108,7 +144,7 @@ zawierające `ąćęłńóśźż` są poprawnie wyświetlane bez mapowania `lite
 Jeżeli lista błędów zaczyna się od komunikatu „Ten szablon wymaga LuaLaTeX”,
 projekt został uruchomiony przez niewłaściwy silnik. Błędy kodowania OT1 oraz
 `Invalid UTF-8 byte sequence` w pliku `main.vrb` są wtedy skutkami użycia
-pdfLaTeX, a nie błędami tekstu listingu. W Prism, Overleaf lub innym edytorze
+pdfLaTeX, a nie błędami tekstu listingu. W Overleaf lub innym edytorze
 online ustaw dokument główny `main.tex` i kompilator **LuaLaTeX**, a następnie
 wykonaj pełną kompilację od początku (`Recompile from scratch`). Lokalnie
 kompiluj projekt poleceniem `latexmk main.tex`.
@@ -129,8 +165,8 @@ wyświetla polecenia, które należy dodać do `main.tex`.
 
 Repozytorium zawiera gotowe paczki startowe w katalogu `dist/`:
 
-- [Paczka basic](dist/szablon-prezentacji-weail-basic.zip) — do kompilacji przez LuaLaTeX lokalnie lub online.
-- [Paczka latexmk](dist/szablon-prezentacji-weail-latexmk.zip) — do automatycznej kompilacji z projektowym `latexmkrc`.
+- [Paczka basic](dist/szablon-prezentacji-weaii-basic.zip) — zalecana początkującym, do kompilacji przez LuaLaTeX lokalnie lub online.
+- [Paczka latexmk](dist/szablon-prezentacji-weaii-latexmk.zip) — do automatycznej kompilacji z projektowym `latexmkrc`.
 
 Minimalną paczkę dla nowej prezentacji można utworzyć interaktywnie:
 
@@ -153,7 +189,7 @@ i `--target local` działają jako aliasy odpowiednio `basic` i `latexmk`.
   dyrektywy wymuszającej bezpośrednie uruchomienie LuaLaTeX, ponieważ kompilacją
   i katalogiem `build/` zarządza `latexmkrc`;
 - `basic` zawiera dyrektywę wyboru LuaLaTeX w `main.tex`. Można go użyć lokalnie
-  lub w Prism, Overleaf albo podobnym edytorze. Przy bezpośrednim uruchomieniu LuaLaTeX
+  lub w Overleaf albo podobnym edytorze. Przy bezpośrednim uruchomieniu LuaLaTeX
   instalacja Perla nie jest potrzebna. Po wcześniejszej próbie z pdfLaTeX należy
   wyczyścić pliki pomocnicze lub użyć funkcji `Recompile from scratch`.
 
