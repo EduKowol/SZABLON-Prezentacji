@@ -14,6 +14,7 @@ dzięki czemu oba szablony można wykorzystywać w podobny sposób.
   - [Bezpośrednio przez LuaLaTeX](#bezpośrednio-przez-lualatex)
   - [Automatycznie przez latexmk](#automatycznie-przez-latexmk)
 - [Kompilacja online](#kompilacja-online)
+  - [Przekroczenie czasu kompilacji w Overleaf](#przekroczenie-czasu-kompilacji-w-overleaf)
 - [Najważniejsze elementy](#najważniejsze-elementy)
 - [Język i typ pracy](#język-i-typ-pracy)
 - [Ostatni slajd](#ostatni-slajd)
@@ -98,6 +99,25 @@ Zaimportuj paczkę `basic` jako nowy projekt w Overleaf. Ustaw `main.tex` jako
 dokument główny i wybierz **LuaLaTeX** w ustawieniach kompilatora. Platforma
 obsługuje przebiegi kompilacji i bibliografię bez instalowania Perla na Twoim
 komputerze.
+
+### Przekroczenie czasu kompilacji w Overleaf
+
+Komunikat **Compile Timeout** oznacza, że Overleaf przerwał kompilację
+po upływie limitu czasu. Przyczyną może być błąd LaTeX lub czas potrzebny na
+przetworzenie rozbudowanej prezentacji.
+
+1. Sprawdź, czy dokument główny to `main.tex`, a kompilator to **LuaLaTeX**.
+   W menu **Recompile** włącz **Stop on first error** i popraw pierwszy błąd
+   wskazany w logu.
+2. Jeśli projekt wcześniej się kompilował lub zmieniono silnik, użyj
+   **Recompile from scratch**, aby odtworzyć pliki pomocnicze.
+3. Zaimportuj paczkę `basic` jako osobny projekt i skompiluj ją przed
+   dodaniem własnych materiałów. Jeśli działa, dodawaj slajdy i grafiki
+   partiami, aby ustalić, kiedy problem wraca.
+4. Jeśli prezentacja nadal przekracza limit, zmniejsz rozmiar dużych zdjęć
+   lub użyj [kompilacji lokalnej](#kompilacja-lokalna-w-windows).
+
+[Instrukcja Overleaf dotycząca limitu czasu kompilacji](https://docs.overleaf.com/troubleshooting-and-support/fixing-and-preventing-compile-timeouts)
 
 ## Najważniejsze elementy
 
