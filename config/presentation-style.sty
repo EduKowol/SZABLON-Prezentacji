@@ -22,11 +22,12 @@
 \RequirePackage{tikz}
 \RequirePackage{csquotes}
 
-\definecolor{weailblue}{HTML}{0765A9}
-\definecolor{weaillightblue}{HTML}{3798D0}
+% Fiolet z przestrzeni RGB pliku logo PO_1.pdf (w zapisie HTML: #312783).
+\definecolor{weailblue}{rgb}{0.191,0.153,0.515}
+\colorlet{weaillightblue}{weailblue!75!white}
 \definecolor{weaildark}{HTML}{1D2730}
 \definecolor{weailmuted}{HTML}{60707D}
-\definecolor{weaillight}{HTML}{EAF3F8}
+\colorlet{weaillight}{weailblue!8!white}
 \definecolor{kreativgreen}{HTML}{76BC21}
 
 \ifdefstring{\presentationlanguage}{english}{%
