@@ -18,6 +18,7 @@ dzięki czemu oba szablony można wykorzystywać w podobny sposób.
 - [Najważniejsze elementy](#najważniejsze-elementy)
 - [Język i typ pracy](#język-i-typ-pracy)
 - [Ostatni slajd](#ostatni-slajd)
+- [Rysunki, tabele i kod na slajdach](#rysunki-tabele-i-kod-na-slajdach)
 - [Polskie znaki w listingach](#polskie-znaki-w-listingach)
 - [Tworzenie nowej sekcji](#tworzenie-nowej-sekcji)
 - [Czysta paczka startowa](#czysta-paczka-startowa)
@@ -153,6 +154,23 @@ Polecenie `\lastslidetype` w `config/metadata.tex` przyjmuje jedną z wartości:
 - `title` -- ponowne wyświetlenie strony tytułowej (ustawienie domyślne);
 - `thanks` -- osobny slajd „Dziękuję za uwagę” albo jego wersja angielska;
 - `none` -- brak dodatkowego slajdu końcowego.
+
+## Rysunki, tabele i kod na slajdach
+
+Przykłady wstawiania rysunków, tabel, wzorów i kodu znajdziesz w poradniku
+do szablonu pracy dyplomowej. Dopasuj rozmiar i ilość treści do miejsca na
+slajdzie. [Przykłady LaTeX-a w szablonie pracy dyplomowej](https://github.com/EduKowol/SZABLON-Pracy-Dyplomowej/blob/HEAD/docs/latex-przyklady.md)
+
+Jeśli wklejasz kod do slajdu w środowisku `lstlisting`, dodaj opcję
+**`[fragile]` do `\begin{frame}`**. Zapisz `\end{frame}` w osobnym wierszu.
+
+```tex
+\begin{frame}[fragile]{Przykład kodu}
+\begin{lstlisting}[style=weaii,language=Python]
+print("Zażółć gęślą jaźń")
+\end{lstlisting}
+\end{frame}
+```
 
 ## Polskie znaki w listingach
 
