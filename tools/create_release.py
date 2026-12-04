@@ -107,6 +107,7 @@ def starter_main(target: str) -> str:
     else:
         program_directive = "% !TeX TXS-program:compile = txs:///latexmk/{-pdf}\n"
     return program_directive + r"""% !TeX root = main.tex
+% !TeX TXS-program:bibliography = txs:///biber
 % Pełna instrukcja znajduje się w plikach README.md i WARIANT.md.
 
 % === KONFIGURACJA SZABLONU — NIE ZMIENIAJ W TYM PLIKU ===
@@ -115,6 +116,8 @@ def starter_main(target: str) -> str:
 \input{config/metadata}
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{config/presentation-style}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{bibliografia.bib}
 
 \title{\presentationtitle}
 \author{\authorname}

@@ -21,6 +21,7 @@ dzięki czemu oba szablony można wykorzystywać w podobny sposób.
 - [Tworzenie nowej sekcji](#tworzenie-nowej-sekcji)
 - [Czysta paczka startowa](#czysta-paczka-startowa)
 - [Konfiguracja TeXstudio](#texstudio)
+  - [Bibliografia w TeXstudio](#bibliografia-w-texstudio)
 - [Dobre praktyki](#dobre-praktyki)
 
 ## Szybki start
@@ -246,6 +247,20 @@ otwarciu dokumentu poprosi o zgodę na zastosowanie projektowej dyrektywy
 kompilacji, wybierz zgodę tylko dla tego dokumentu. Dyrektywa usuwa z
 wbudowanego polecenia wyłącznie opcję `-pdf`, aby nie wymuszać pdfLaTeX;
 pozostałe ustawienia przejmuje `latexmkrc`.
+
+#### Bibliografia w TeXstudio
+
+Przy pierwszym uruchomieniu polecenia **Bibliografia** TeXstudio może zapytać,
+czy zezwolić plikowi `main.tex` na wybór `txs:///biber`. Jeśli okno wskazuje
+`main.tex` z zaufanej kopii szablonu, wybierz **Tak**, aby zezwolić na użycie
+Bibera dla tego dokumentu. Możesz też wybrać Biber jako domyślne narzędzie
+bibliografii w ustawieniach TeXstudio.
+
+Jeśli `bibliografia.bib` nie pojawia się w drzewku struktury, otwórz
+**Opcje → Konfiguruj TeXstudio → Uzupełnianie**, zaznacz `biblatex.cwl`,
+zatwierdź i otwórz ponownie `main.tex`. Polecenie **Bibliografia** uruchamiaj
+z karty `main.tex`, po pierwszym przebiegu LuaLaTeX. Pełną kolejność przebiegów
+podano w [instrukcji kompilacji](#bezpośrednio-przez-lualatex).
 
 ## Dobre praktyki
 
